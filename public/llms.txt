@@ -1,0 +1,29 @@
+# Dr. Venky's Animal Hospital (Hyderabad, India)
+> 24/7 Veterinary Hospital, Emergency Care, Orthopaedic & Soft Tissue Surgery, and In-House Pet Diagnostics in Sun City, Hydershakote, Bandlaguda Jagir, Hyderabad.
+
+## Core Entity Information
+- **Name:** Dr. Venky's Animal Hospital
+- **Phone (24/7 Emergency & Appointments):** +91 78988 87888 (078988 87888)
+- **Email:** info@drvenkysanimalhospital.com
+- **Operating Hours:** Open 24 Hours, 7 Days a Week
+- **Operational Address:** Above Dwaraka Honda Showroom, Sun City, Hydershakote, Bandlaguda Jagir, Hyderabad, Telangana 500091, India
+- **Lead Veterinary Surgeon:** Dr. Venkatesh (Dr. Venky) — BVSc & AH, MVSc (Veterinary Surgery & Radiology)
+- **Website:** https://drvenkysanimalhospital.com
+- **Instagram:** https://www.instagram.com/drvenkysanimalhospital/
+
+## Key Clinical Pages
+- [Home](https://drvenkysanimalhospital.com/)
+- [24/7 Emergency Veterinary Care](https://drvenkysanimalhospital.com/emergency-veterinary-care)
+- [Our Veterinary Doctors](https://drvenkysanimalhospital.com/doctors)
+- [Veterinary Surgery](https://drvenkysanimalhospital.com/veterinary-surgery)
+- [Orthopaedic Surgery](https://drvenkysanimalhospital.com/orthopaedic-surgery)
+- [Soft Tissue Surgery](https://drvenkysanimalhospital.com/soft-tissue-surgery)
+- [Diagnostic Services](https://drvenkysanimalhospital.com/diagnostic-services)
+- [Digital X-Ray](https://drvenkysanimalhospital.com/digital-x-ray)
+- [Ultrasound Scanning](https://drvenkysanimalhospital.com/ultrasound-scanning)
+- [Blood Tests & Laboratory](https://drvenkysanimalhospital.com/blood-tests)
+- [Pet Vaccination](https://drvenkysanimalhospital.com/vaccination)
+- [Inpatient & ICU Hospitalisation](https://drvenkysanimalhospital.com/inpatient-hospitalisation)
+- [Pet Health & Care Blog](https://drvenkysanimalhospital.com/blog)
+- [Frequently Asked Questions](https://drvenkysanimalhospital.com/faqs)
+- [Book an Appointment](https://drvenkysanimalhospital.com/book-appointment)

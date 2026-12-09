@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --brand-emerald: #169a00;
+  --brand-emerald-dark: #117a00;
+  --brand-emerald-soft: #ecfdf3;
+  --brand-blue: #0077c8;
+  --brand-blue-dark: #005a99;
+  --brand-blue-soft: #eff6ff;
+  --brand-orange: #f97316;
+  --brand-orange-dark: #c2410c;
+  --brand-orange-soft: #fff7ed;
+  --surface-white: #ffffff;
+  --surface-slate: #f8fafc;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --border-subtle: #e2e8f0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+}
+
+/* Custom utility classes for brand tokens (dynamically overridable via inline CSS vars from CMS) */
+.bg-brand-emerald {
+  background-color: var(--brand-emerald);
+}
+.bg-brand-blue {
+  background-color: var(--brand-blue);
+}
+.bg-brand-orange {
+  background-color: var(--brand-orange);
+}
+.text-brand-emerald {
+  color: var(--brand-emerald);
+}
+.text-brand-blue {
+  color: var(--brand-blue);
+}
+.text-brand-orange {
+  color: var(--brand-orange);
+}
+
+/* Subtle clinical grid pattern for hero & diagnostic sections */
+.clinical-grid-bg {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Safe area padding for mobile bottom navigation */
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem);
+}
+
+@media (min-width: 768px) {
+  .pb-safe {
+    padding-bottom: 0;
+  }
+}
