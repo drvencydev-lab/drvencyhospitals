@@ -46,7 +46,7 @@ export function ServicePageView({
         <JsonLd data={buildFaqSchema(service.faqs)} />
       )}
 
-      <div className="bg-gradient-to-b from-slate-50 to-white pt-10 pb-32 sm:pt-16 md:pb-16">
+      <div className="bg-gradient-to-b from-slate-50 to-white paw-pattern-bg pt-10 pb-32 sm:pt-16 md:pb-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Breadcrumbs items={breadcrumbs} />
 

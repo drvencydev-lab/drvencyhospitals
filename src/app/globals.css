@@ -69,6 +69,18 @@
   background-size: 24px 24px;
 }
 
+/* Subtle veterinary paw-print pattern for plain light backgrounds */
+.paw-pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%230077C8' fill-opacity='0.045'%3E%3Cellipse cx='40' cy='46' rx='10' ry='8'/%3E%3Ccircle cx='28' cy='33' r='4'/%3E%3Ccircle cx='36' cy='27' r='4'/%3E%3Ccircle cx='45' cy='27' r='4'/%3E%3Ccircle cx='52' cy='33' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Subtle paw-print pattern for dark executive surfaces */
+.paw-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cellipse cx='40' cy='46' rx='10' ry='8'/%3E%3Ccircle cx='28' cy='33' r='4'/%3E%3Ccircle cx='36' cy='27' r='4'/%3E%3Ccircle cx='45' cy='27' r='4'/%3E%3Ccircle cx='52' cy='33' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
 /* Safe area padding for mobile bottom navigation */
 .pb-safe {
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem);

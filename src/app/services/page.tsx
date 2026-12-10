@@ -28,7 +28,7 @@ export default async function ServicesPage() {
           { name: "Veterinary Services", path: "/services" },
         ])}
       />
-      <div className="bg-gradient-to-b from-slate-50 to-white pt-12 pb-32 sm:pt-16 md:pb-16">
+      <div className="bg-gradient-to-b from-slate-50 to-white paw-pattern-bg pt-12 pb-32 sm:pt-16 md:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Veterinary Services" }]} />
           <div className="max-w-3xl space-y-4 mb-10">

@@ -502,65 +502,111 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. MEET OUR VETERINARY TEAM */}
+      {/* 5. MEET OUR VETERINARY TEAM — EXECUTIVE SURGEON SPOTLIGHT */}
       {leadDoctor && (
-        <section className="border-y border-slate-100 bg-slate-50 py-16 sm:py-20">
+        <section className="border-y border-slate-200 bg-slate-50 paw-pattern-bg py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="text-center max-w-2xl mx-auto mb-10">
               <Badge variant="emerald" className="mb-3">
                 Verified Veterinary Leadership
               </Badge>
-              <h2 className="text-2xl font-bold text-slate-900 sm:text-4xl">
+              <h2 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">
                 Meet Our Lead Veterinary Surgeon
               </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Trusted by thousands of Hyderabad pet parents for complex surgery,
+                diagnostics, and 24/7 critical care.
+              </p>
             </div>
 
-            <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-[#052e16] paw-pattern-dark p-6 sm:p-10 text-white shadow-2xl ring-1 ring-white/10">
               <div className="grid items-center gap-8 md:grid-cols-12">
                 <div className="md:col-span-5">
-                  <div className="overflow-hidden rounded-2xl bg-slate-100 aspect-[4/4.3]">
+                  <div className="relative overflow-hidden rounded-2xl bg-slate-800 aspect-[4/4.3] ring-2 ring-[#169A00]/60 shadow-xl">
                     <img
                       src={leadDoctor.photo_url}
                       alt={`${leadDoctor.name} - ${leadDoctor.qualifications}`}
                       className="h-full w-full object-cover object-top"
                     />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-4">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#169A00] px-3 py-1 text-[11px] font-bold text-white shadow-sm">
+                        <Award className="h-3.5 w-3.5" />
+                        Chief Surgeon &amp; Radiologist
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <div className="md:col-span-7 space-y-4">
-                  <Badge variant="blue">{leadDoctor.qualifications}</Badge>
-                  <h3 className="text-2xl font-bold text-slate-900">
-                    {leadDoctor.name}
-                  </h3>
-                  <p className="text-sm font-semibold text-[#169A00]">
-                    {leadDoctor.title} · {leadDoctor.experience_years}+ Years
-                    Experience
-                  </p>
-                  <p className="text-sm leading-relaxed text-slate-600">
+                <div className="md:col-span-7 space-y-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-[#0077C8]/25 border border-[#0077C8]/40 px-3 py-1 text-xs font-bold text-sky-200">
+                      {leadDoctor.qualifications}
+                    </span>
+                    <span className="rounded-full bg-[#F97316]/20 border border-[#F97316]/40 px-3 py-1 text-xs font-bold text-orange-200">
+                      24/7 Emergency On-Call
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                      {leadDoctor.name}
+                    </h3>
+                    <p className="mt-1 text-sm font-semibold text-emerald-400">
+                      {leadDoctor.title} · {leadDoctor.experience_years}+ Years
+                      Clinical Excellence
+                    </p>
+                  </div>
+
+                  <p className="text-sm sm:text-base leading-relaxed text-slate-300">
                     {leadDoctor.bio}
                   </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
+
+                  <div className="grid grid-cols-3 gap-2.5 pt-1">
+                    <div className="rounded-xl bg-white/10 border border-white/10 p-3 text-center">
+                      <p className="text-lg font-extrabold text-white">
+                        {leadDoctor.experience_years}+ Yrs
+                      </p>
+                      <p className="text-[11px] text-slate-300">Experience</p>
+                    </div>
+                    <div className="rounded-xl bg-white/10 border border-white/10 p-3 text-center">
+                      <p className="text-lg font-extrabold text-emerald-400">
+                        MVSc
+                      </p>
+                      <p className="text-[11px] text-slate-300">Surgery &amp; X-Ray</p>
+                    </div>
+                    <div className="rounded-xl bg-white/10 border border-white/10 p-3 text-center">
+                      <p className="text-lg font-extrabold text-orange-400">
+                        24/7
+                      </p>
+                      <p className="text-[11px] text-slate-300">Trauma Care</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
                     {leadDoctor.languages.map((lang) => (
                       <span
                         key={lang}
-                        className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                        className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-slate-200"
                       >
-                        {lang}
+                        Speaks {lang}
                       </span>
                     ))}
                   </div>
+
                   <div className="pt-2 flex flex-wrap gap-3">
                     <Link
-                      href="/book-appointment"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#169A00] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#117A00]"
+                      href={`/book-appointment?doctor=${leadDoctor.id}`}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#169A00] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/50 hover:bg-[#117A00] transition-colors"
                     >
+                      <Calendar className="h-4 w-4" />
                       Book with {leadDoctor.name.split(" ")[0]}{" "}
                       {leadDoctor.name.split(" ")[1]}
                     </Link>
                     <Link
                       href="/doctors"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
                     >
                       Full Team Profile
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>
@@ -571,7 +617,7 @@ export default async function HomePage() {
       )}
 
       {/* 6. WHY CHOOSE DR. VENKY'S & FACILITIES GALLERY */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white paw-pattern-bg py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl font-bold text-slate-900 sm:text-4xl">
