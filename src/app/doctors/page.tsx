@@ -42,7 +42,7 @@ export default async function DoctorsPage() {
         <JsonLd key={doc.id} data={buildDoctorPersonSchema(doc, business)} />
       ))}
 
-      <div className="bg-gradient-to-b from-slate-50 to-white paw-pattern-bg pt-12 pb-32 sm:pt-16 md:pb-16">
+      <div className="bg-gradient-to-b from-slate-50 to-white pt-12 pb-32 sm:pt-16 md:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Our Veterinary Team" }]} />
           <div className="max-w-3xl space-y-4 mb-12">

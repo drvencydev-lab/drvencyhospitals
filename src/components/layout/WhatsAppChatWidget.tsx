@@ -32,7 +32,7 @@ export function WhatsAppChatWidget({
   };
 
   return (
-    <div className="fixed bottom-32 right-4 z-40 md:bottom-6 md:right-6">
+    <div className="fixed bottom-32 right-4 z-40 flex flex-col items-end md:bottom-6 md:right-6">
       <AnimatePresence>
         {open && (
           <motion.div

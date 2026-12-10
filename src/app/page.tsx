@@ -504,7 +504,7 @@ export default async function HomePage() {
 
       {/* 5. MEET OUR VETERINARY TEAM — EXECUTIVE SURGEON SPOTLIGHT */}
       {leadDoctor && (
-        <section className="border-y border-slate-200 bg-slate-50 paw-pattern-bg py-16 sm:py-20">
+        <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <Badge variant="emerald" className="mb-3">
@@ -519,7 +519,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-[#052e16] paw-pattern-dark p-6 sm:p-10 text-white shadow-2xl ring-1 ring-white/10">
+            <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-[#052e16] p-6 sm:p-10 text-white shadow-2xl ring-1 ring-white/10">
               <div className="grid items-center gap-8 md:grid-cols-12">
                 <div className="md:col-span-5">
                   <div className="relative overflow-hidden rounded-2xl bg-slate-800 aspect-[4/4.3] ring-2 ring-[#169A00]/60 shadow-xl">
@@ -547,7 +547,7 @@ export default async function HomePage() {
                   </div>
 
                   <div>
-                    <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    <h3 className="text-2xl sm:text-4xl font-extrabold !text-white tracking-tight">
                       {leadDoctor.name}
                     </h3>
                     <p className="mt-1 text-sm font-semibold text-emerald-400">
@@ -617,7 +617,7 @@ export default async function HomePage() {
       )}
 
       {/* 6. WHY CHOOSE DR. VENKY'S & FACILITIES GALLERY */}
-      <section className="bg-white paw-pattern-bg py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl font-bold text-slate-900 sm:text-4xl">
@@ -926,8 +926,9 @@ export default async function HomePage() {
           </div>
 
           {/* Emergency Contact Banner */}
-          <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#F97316] to-[#EA580C] p-8 text-white shadow-lg sm:p-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative mt-14 overflow-hidden rounded-3xl bg-gradient-to-r from-[#F97316] to-[#EA580C] p-8 text-white shadow-lg sm:p-10">
+            <div className="pointer-events-none absolute inset-0 paw-pattern-dark" />
+            <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-2 max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-widest text-orange-100">
                   24/7 Emergency Helpline
