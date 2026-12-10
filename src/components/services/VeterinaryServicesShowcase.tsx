@@ -191,113 +191,126 @@ export function VeterinaryServicesShowcase({
           </div>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
           {filtered.map((srv) => {
             const Icon = ICON_MAP[srv.icon_name] ?? Stethoscope;
             const isEmergency = srv.category === "emergency";
             const isDiag = srv.category === "diagnostics";
+            const isGrooming = srv.category === "grooming";
+            const isInpatient = srv.category === "inpatient";
 
             const iconTheme = isEmergency
-              ? "bg-orange-50 text-[#F97316] ring-orange-200/70"
+              ? "bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white shadow-md shadow-orange-500/20"
               : isDiag
-              ? "bg-[#EFF6FF] text-[#0077C8] ring-blue-200/70"
-              : "bg-[#ECFDF3] text-[#169A00] ring-emerald-200/70";
+              ? "bg-gradient-to-br from-[#0077C8] to-[#0284C7] text-white shadow-md shadow-blue-500/20"
+              : isGrooming || isInpatient
+              ? "bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-md shadow-teal-500/20"
+              : "bg-gradient-to-br from-[#169A00] to-[#059669] text-white shadow-md shadow-emerald-500/20";
+
+            const topBarTheme = isEmergency
+              ? "bg-gradient-to-r from-[#F97316] to-[#FB923C]"
+              : isDiag
+              ? "bg-gradient-to-r from-[#0077C8] to-[#38BDF8]"
+              : "bg-gradient-to-r from-[#169A00] to-[#34D399]";
 
             return (
               <div
                 key={srv.id}
                 className={cn(
-                  "group relative flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
+                  "group relative h-full flex flex-col justify-between overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg",
                   isEmergency
-                    ? "border-orange-200 bg-gradient-to-b from-orange-50/40 to-white hover:border-[#F97316]/60"
-                    : "border-slate-200/90 hover:border-[#0077C8]/45"
+                    ? "border-orange-200 hover:border-[#F97316]/70"
+                    : "border-slate-200/90 hover:border-[#0077C8]/50"
                 )}
               >
-                <div>
-                  {/* Card Header: Icon + Category Badge */}
-                  <div className="flex items-start justify-between gap-3 mb-4">
-                    <div
-                      className={cn(
-                        "flex h-12 w-12 items-center justify-center rounded-2xl ring-1 transition-transform duration-200 group-hover:scale-105",
-                        iconTheme
-                      )}
-                    >
-                      <Icon className="h-6 w-6" />
+                <div className={cn("h-1.5 w-full", topBarTheme)} />
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Card Header: Gradient Icon Medallion + Category Badge */}
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                      <div
+                        className={cn(
+                          "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105",
+                          iconTheme
+                        )}
+                      >
+                        <Icon className="h-6 w-6" strokeWidth={2.2} />
+                      </div>
+                      <Badge
+                        variant={
+                          isEmergency ? "orange" : isDiag ? "blue" : "emerald"
+                        }
+                      >
+                        {isEmergency && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
+                        )}
+                        {srv.category.toUpperCase()}
+                      </Badge>
                     </div>
-                    <Badge
-                      variant={
-                        isEmergency ? "orange" : isDiag ? "blue" : "emerald"
-                      }
-                    >
-                      {isEmergency && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
-                      )}
-                      {srv.category.toUpperCase()}
-                    </Badge>
+
+                    {/* Title & Description */}
+                    <Link href={`/${srv.slug}`} className="block">
+                      <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-[#0077C8] transition-colors">
+                        {srv.title}
+                      </h3>
+                    </Link>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {srv.short_description}
+                    </p>
+
+                    {/* Key Procedures Preview */}
+                    {srv.key_procedures.length > 0 && (
+                      <ul className="mt-4 space-y-2 border-t border-slate-100 pt-3.5">
+                        {srv.key_procedures.slice(0, 2).map((proc) => (
+                          <li
+                            key={proc}
+                            className="flex items-start gap-2 text-xs text-slate-700 leading-snug"
+                          >
+                            <CheckCircle2
+                              className={cn(
+                                "h-4 w-4 shrink-0 mt-0.5",
+                                isEmergency
+                                  ? "text-[#F97316]"
+                                  : isDiag
+                                  ? "text-[#0077C8]"
+                                  : "text-[#169A00]"
+                              )}
+                            />
+                            <span>{proc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
-                  {/* Title & Description */}
-                  <Link href={`/${srv.slug}`} className="block">
-                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0077C8] transition-colors">
-                      {srv.title}
-                    </h3>
-                  </Link>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2">
-                    {srv.short_description}
-                  </p>
-
-                  {/* Key Procedures Preview */}
-                  {srv.key_procedures.length > 0 && (
-                    <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3.5">
-                      {srv.key_procedures.slice(0, 2).map((proc) => (
-                        <li
-                          key={proc}
-                          className="flex items-start gap-2 text-xs text-slate-600"
-                        >
-                          <CheckCircle2
-                            className={cn(
-                              "h-3.5 w-3.5 shrink-0 mt-0.5",
-                              isEmergency
-                                ? "text-[#F97316]"
-                                : isDiag
-                                ? "text-[#0077C8]"
-                                : "text-[#169A00]"
-                            )}
-                          />
-                          <span className="line-clamp-1">{proc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                {/* Action Footer */}
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <Link
-                    href={`/${srv.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0077C8] hover:text-[#005A99] transition-colors"
-                  >
-                    <span>Explore Department</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-
-                  {isEmergency ? (
-                    <a
-                      href={`tel:${phoneHref}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#F97316] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#C2410C] transition-colors"
-                    >
-                      <PhoneCall className="h-3 w-3" />
-                      Call 24/7
-                    </a>
-                  ) : (
+                  {/* Action Footer */}
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                     <Link
-                      href={`/book-appointment?service=${srv.slug}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#169A00] hover:text-white transition-colors"
+                      href={`/${srv.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0077C8] hover:text-[#005A99] transition-colors"
                     >
-                      <Calendar className="h-3 w-3" />
-                      Book
+                      <span>Explore Department</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                     </Link>
-                  )}
+
+                    {isEmergency ? (
+                      <a
+                        href={`tel:${phoneHref}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#F97316] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#C2410C] transition-colors shrink-0"
+                      >
+                        <PhoneCall className="h-3.5 w-3.5" />
+                        Call 24/7
+                      </a>
+                    ) : (
+                      <Link
+                        href={`/book-appointment?service=${srv.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-[#169A00] hover:text-white transition-colors shrink-0"
+                      >
+                        <Calendar className="h-3.5 w-3.5" />
+                        Book
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             );

@@ -32,6 +32,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFaqSchema } from "@/lib/seo/schema";
 import { VeterinaryServicesShowcase } from "@/components/services/VeterinaryServicesShowcase";
+import { HeroServicesCarousel } from "@/components/services/HeroServicesCarousel";
 import { TestimonialsCarousel } from "@/components/reviews/TestimonialsCarousel";
 
 export const revalidate = 60;
@@ -202,31 +203,7 @@ export default async function HomePage() {
                   </Link>
                 )}
 
-                <div className="relative overflow-hidden rounded-2xl bg-slate-100 aspect-[4/3]">
-                  <img
-                    src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1200&q=85"
-                    alt="Veterinary doctor gently examining a dog at Dr. Venky's Animal Hospital Hyderabad"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl bg-white/95 p-3 backdrop-blur-sm shadow-sm">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#169A00]">
-                        24/7 Emergency Ready
-                      </p>
-                      <p className="text-sm font-bold text-slate-900">
-                        Trauma · ICU · Diagnostics · Surgery
-                      </p>
-                    </div>
-                    <Link
-                      href="/emergency-veterinary-care"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F97316] text-white hover:bg-[#C2410C] transition-colors"
-                      aria-label="Emergency Veterinary Care"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
+                <HeroServicesCarousel services={services} />
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl bg-slate-50 p-2.5">
                     <p className="text-lg font-extrabold text-[#0077C8]">24/7</p>

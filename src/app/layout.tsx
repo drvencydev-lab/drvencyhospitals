@@ -4,7 +4,9 @@ import { getSiteConfig } from "@/lib/cms/data";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { WhatsAppChatWidget } from "@/components/layout/WhatsAppChatWidget";
 import { PwaSupport } from "@/components/pwa/PwaSupport";
+import { ApplePageTransition } from "@/components/ui/MotionPrimitives";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildVeterinaryCareSchema,
@@ -84,12 +86,19 @@ export default async function RootLayout({
           theme={theme}
           navItems={headerNav}
         />
-        <main className="flex-1 pb-safe">{children}</main>
+        <main className="flex-1 pb-safe">
+          <ApplePageTransition>{children}</ApplePageTransition>
+        </main>
         <SiteFooter
           business={business}
           theme={theme}
           servicesNav={footerServicesNav}
           quickNav={footerQuickNav}
+        />
+        <WhatsAppChatWidget
+          phoneHref={business.phone_href}
+          phoneDisplay={business.phone_display}
+          hospitalName={business.name}
         />
         <MobileBottomNav business={business} />
         <PwaSupport />

@@ -6,6 +6,7 @@ import {
   Calendar,
   CheckCircle2,
   FileUp,
+  MessageCircle,
   PhoneCall,
   Siren,
 } from "lucide-react";
@@ -118,6 +119,11 @@ export function AppointmentBookingForm({
   };
 
   if (status === "done" && confirmation) {
+    const cleanPhone = phoneHref.replace(/[^0-9]/g, "");
+    const hospitalWa = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+    const bookingWaText = encodeURIComponent(
+      `Hello Dr. Venky's Animal Hospital! My appointment is confirmed.\nRef: ${confirmation.appointment_code}\nPet: ${confirmation.pet_name}\nDate & Time: ${confirmation.preferred_date} at ${confirmation.preferred_time}\nParent: ${form.parent_name} (${form.parent_phone})`
+    );
     return (
       <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-8 text-center space-y-4">
         <CheckCircle2 className="mx-auto h-12 w-12 text-[#169A00]" />
@@ -133,6 +139,15 @@ export function AppointmentBookingForm({
           <strong>{confirmation.preferred_time}</strong>.
         </p>
         <div className="pt-3 flex flex-wrap justify-center gap-3">
+          <a
+            href={`https://wa.me/${hospitalWa}?text=${bookingWaText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#169A00] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#117A00]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Send Booking on WhatsApp
+          </a>
           <Link
             href="/portal"
             className="rounded-xl bg-[#0077C8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#005A99]"
