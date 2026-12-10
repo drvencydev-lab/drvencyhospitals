@@ -6,11 +6,17 @@ import { AppModule } from "./app.module";
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix("api/v1");
+  const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(",") ?? [
+    "https://drvenkysanimalhospital.com",
+    "http://localhost:3000",
+    "http://localhost:3005",
+  ];
+  if (process.env.VERCEL_URL) {
+    allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+  }
+
   app.enableCors({
-    origin: process.env.ALLOWED_ORIGINS?.split(",") ?? [
-      "https://drvenkysanimalhospital.com",
-      "http://localhost:3000",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   });
   app.useGlobalPipes(
