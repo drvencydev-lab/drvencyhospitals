@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
+  BellRing,
   BookOpen,
   Calendar,
   Globe,
@@ -99,6 +100,18 @@ export interface AdminInitialData {
     is_featured: boolean;
     display_order: number;
   }>;
+  dueVaccinations?: Array<{
+    id: string;
+    pet_id: string;
+    pet_name: string;
+    vaccine_name: string;
+    administered_date: string;
+    next_due_date: string;
+    reminder_sent: boolean;
+    parent_name: string;
+    parent_phone: string;
+    parent_email: string;
+  }>;
 }
 
 export function AdminDashboardClient({ data }: { data: AdminInitialData }) {
@@ -136,8 +149,28 @@ export function AdminDashboardClient({ data }: { data: AdminInitialData }) {
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase?.auth.signOut();
-    router.push("/login");
-    router.refresh();
+    window.location.assign("/login");
+  };
+
+  const handleSendVaccinationReminder = async (v: NonNullable<AdminInitialData["dueVaccinations"]>[number]) => {
+    const res = await fetch("/api/reminders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "vaccination",
+        record_id: v.id,
+        pet_name: v.pet_name,
+        parent_name: v.parent_name,
+        parent_phone: v.parent_phone,
+        parent_email: v.parent_email,
+        due_date: v.next_due_date,
+        detail: `${v.vaccine_name} Booster`,
+      }),
+    });
+    if (res.ok) {
+      setStatusMsg(`Reminder sent for ${v.pet_name} (${v.vaccine_name})`);
+      router.refresh();
+    }
   };
 
   const cmsPost = async (body: Record<string, unknown>, successText: string) => {
@@ -250,6 +283,67 @@ export function AdminDashboardClient({ data }: { data: AdminInitialData }) {
             ))}
           </div>
 
+          <div className="rounded-2xl border border-orange-200 bg-white p-6">
+            <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <BellRing className="h-4 w-4 text-[#F97316]" />
+              Vaccination Due &amp; 5-Day Countdown Reminders ({data.dueVaccinations?.length ?? 0})
+            </h2>
+            {!data.dueVaccinations || data.dueVaccinations.length === 0 ? (
+              <p className="text-xs text-slate-500">
+                No upcoming vaccination boosters due.
+              </p>
+            ) : (
+              <div className="space-y-2 text-xs">
+                {data.dueVaccinations.map((v) => {
+                  const todayStr = new Date().toISOString().split("T")[0];
+                  const diffDays = Math.round(
+                    (new Date(`${v.next_due_date}T00:00:00`).getTime() -
+                      new Date(`${todayStr}T00:00:00`).getTime()) /
+                      (1000 * 60 * 60 * 24)
+                  );
+                  const countdown =
+                    diffDays < 0
+                      ? `Overdue ${Math.abs(diffDays)}d`
+                      : diffDays === 0
+                      ? "Due Today!"
+                      : diffDays === 1
+                      ? "1 day to go"
+                      : `${diffDays} days to go`;
+                  return (
+                    <div
+                      key={v.id}
+                      className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl bg-orange-50/50 border border-orange-100 px-3.5 py-2.5"
+                    >
+                      <div>
+                        <span className="font-bold text-slate-900">
+                          {v.pet_name} — {v.vaccine_name}
+                        </span>{" "}
+                        <span className="text-slate-600">
+                          ({v.parent_name} · Due {v.next_due_date})
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge variant={diffDays <= 5 ? "orange" : "blue"}>
+                          {countdown}
+                        </Badge>
+                        {v.reminder_sent && (
+                          <Badge variant="emerald">Sent</Badge>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleSendVaccinationReminder(v)}
+                        >
+                          Send Reminder
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
               <Shield className="h-4 w-4 text-[#0077C8]" />
@@ -269,8 +363,8 @@ export function AdminDashboardClient({ data }: { data: AdminInitialData }) {
                     <span>
                       <strong>{l.action}</strong> ({l.actor_role})
                     </span>
-                    <span className="text-slate-500">
-                      {new Date(l.created_at).toLocaleString()}
+                    <span className="text-slate-500" suppressHydrationWarning>
+                      {new Date(l.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
                     </span>
                   </div>
                 ))}

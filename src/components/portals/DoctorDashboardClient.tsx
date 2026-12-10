@@ -27,12 +27,26 @@ interface AppointmentRow {
   pet_id: string | null;
 }
 
+export interface DoctorVisitRow {
+  id: string;
+  pet_id: string;
+  pet_name: string;
+  pet_species: string;
+  visit_date: string;
+  chief_complaint: string;
+  diagnosis: string;
+  treatment_notes: string;
+  follow_up_date: string | null;
+}
+
 export function DoctorDashboardClient({
   doctorName,
   appointments,
+  recentVisits = [],
 }: {
   doctorName: string;
   appointments: AppointmentRow[];
+  recentVisits?: DoctorVisitRow[];
 }) {
   const router = useRouter();
   const [selected, setSelected] = useState<AppointmentRow | null>(
@@ -53,8 +67,7 @@ export function DoctorDashboardClient({
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase?.auth.signOut();
-    router.push("/login");
-    router.refresh();
+    window.location.assign("/login");
   };
 
   const handleStatusUpdate = async (id: string, status: string) => {
@@ -303,6 +316,44 @@ export function DoctorDashboardClient({
             </div>
           )}
         </div>
+      </div>
+
+      {/* Synced OP Visits & Pet Book Updates */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+        <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+          <Stethoscope className="h-4 w-4 text-[#0077C8]" />
+          Synced OP Visits &amp; Pet Diary Updates ({recentVisits.length})
+        </h2>
+        {recentVisits.length === 0 ? (
+          <p className="text-xs text-slate-500">
+            No OP visits logged yet. Visits logged at Reception or Doctor Desk appear here in real time.
+          </p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {recentVisits.map((v) => (
+              <div
+                key={v.id}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-900 text-sm">
+                    {v.pet_name}
+                  </span>
+                  <span className="text-slate-500 font-mono">
+                    {new Date(v.visit_date).toLocaleDateString()}
+                  </span>
+                </div>
+                <p className="font-medium text-slate-800">{v.chief_complaint}</p>
+                {v.treatment_notes && (
+                  <p className="text-slate-600 line-clamp-2">{v.treatment_notes}</p>
+                )}
+                {v.follow_up_date && (
+                  <Badge variant="emerald">Next Visit: {v.follow_up_date}</Badge>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

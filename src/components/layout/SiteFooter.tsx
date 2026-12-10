@@ -22,7 +22,7 @@ export function SiteFooter({
 }) {
   return (
     <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-14 pb-36 sm:px-6 md:pb-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & NAP */}
           <div className="space-y-4">

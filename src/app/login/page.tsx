@@ -44,8 +44,7 @@ export default function LoginPage() {
       .eq("id", data.user.id)
       .single();
 
-    router.push(getDashboardPathForRole(profile?.role));
-    router.refresh();
+    window.location.assign(getDashboardPathForRole(profile?.role));
   };
 
   return (

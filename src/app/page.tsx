@@ -69,7 +69,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#169A00]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 min-w-0 space-y-6">
               <div className="flex flex-wrap items-center gap-2.5">
                 <Badge variant="emerald">
                   <span className="h-2 w-2 rounded-full bg-[#169A00] animate-pulse" />
@@ -177,7 +177,7 @@ export default async function HomePage() {
             </div>
 
             {/* Hero Right Visual Card */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <div className="relative rounded-3xl border border-slate-200/90 bg-white p-3.5 shadow-xl">
                 {/* Floating Verified Doctor Chip */}
                 {leadDoctor && (

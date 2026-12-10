@@ -46,3 +46,18 @@
 - [ ] Run TypeScript check (`npx tsc --noEmit`) and production build (`npm run build`)
 - [ ] Verify all 23 routes, sitemap, robots, llms.txt, manifest, and API routes
 - [ ] Deliver `README.md`, `docs/DEPLOYMENT_AND_ENV.md`, `docs/ADMIN_SETUP.md`, `docs/SEO_CHECKLIST.md`, `docs/TESTING_REPORT.md`
+
+## Phase 8: Vercel Multi-Service Deployment & UI/UX Refinements
+- [x] Configure `vercel.json` multi-service routing (`app` Next.js + `backend` NestJS with `BACKEND_URL` binding) and deploy to `https://drvenkypetstore.vercel.app`
+- [x] Enhance `ServicePageView.tsx` with sticky desktop booking card, category-specific prep strip, and `/doctors` attribution link
+- [x] Refine `VeterinaryServicesShowcase.tsx` with horizontally scrollable mobile tabs, search clear button, and 24/7 triage fallback
+- [x] Optimize `doctors/page.tsx` with `next/image` and same-day consult badges
+- [x] Improve `book-appointment/page.tsx` (3-step guide) and `contact-us/page.tsx` (WhatsApp Desk CTA) plus `pb-32 md:pb-16` mobile bottom clearance across updated pages
+- [x] Update `docs/PROJECT_MEMORY.md` and `docs/TASK_TRACKER.md` and verify `npm run typecheck`
+
+## Phase 9: Digital Pet Book, OP Visit Sync & 5-Day Countdown Reminders
+- [x] Build `POST /api/visits` and `POST /api/reminders` for OP visit logging, vaccination tracking, and zero-cost reminder dispatch (`communication_logs`)
+- [x] Add multi-pet **Digital Pet Book / Health Diary**, **Certified 100% Vaccinated Pet** badge, and **5-Day Daily Countdown** PWA alerts in `/portal`
+- [x] Add **OP Visit & Vaccination Log** and **Vaccination Due & Reminder Queue** in `/receptionist`
+- [x] Sync OP visits in `/doctor` and add **Vaccination Due & 5-Day Countdown Reminders** in `/admin`
+- [x] Verify `npm run typecheck` and `npm run build` (41/41 routes passing)

@@ -37,13 +37,30 @@ export default async function PetParentPortalPage() {
     ]);
 
   const petIds = (pets ?? []).map((p) => p.id);
-  const [vacRes, rxRes, diagRes] = petIds.length
+  const [vacRes, rxRes, diagRes, medRes] = petIds.length
     ? await Promise.all([
-        supabase.from("vaccinations").select("*").in("pet_id", petIds),
-        supabase.from("prescriptions").select("*").in("pet_id", petIds),
-        supabase.from("diagnostic_reports").select("*").in("pet_id", petIds),
+        supabase
+          .from("vaccinations")
+          .select("*")
+          .in("pet_id", petIds)
+          .order("administered_date", { ascending: false }),
+        supabase
+          .from("prescriptions")
+          .select("*")
+          .in("pet_id", petIds)
+          .order("issued_at", { ascending: false }),
+        supabase
+          .from("diagnostic_reports")
+          .select("*")
+          .in("pet_id", petIds)
+          .order("report_date", { ascending: false }),
+        supabase
+          .from("medical_records")
+          .select("*")
+          .in("pet_id", petIds)
+          .order("visit_date", { ascending: false }),
       ])
-    : [{ data: [] }, { data: [] }, { data: [] }];
+    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }];
 
   const portalData: PortalData = {
     userEmail: user.email || "",
@@ -53,6 +70,7 @@ export default async function PetParentPortalPage() {
     vaccinations: vacRes.data ?? [],
     prescriptions: rxRes.data ?? [],
     diagnostics: diagRes.data ?? [],
+    medicalRecords: medRes.data ?? [],
     invoices: invoices ?? [],
   };
 

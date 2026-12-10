@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, PhoneCall } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, PhoneCall } from "lucide-react";
 import { getSiteConfig } from "@/lib/cms/data";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/Badge";
@@ -25,7 +25,7 @@ export default async function ContactUsPage() {
           { name: "Contact Us", path: "/contact-us" },
         ])}
       />
-      <div className="bg-gradient-to-b from-slate-50 to-white py-12 sm:py-16">
+      <div className="bg-gradient-to-b from-slate-50 to-white pt-12 pb-32 sm:pt-16 md:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Contact Us" }]} />
           <Badge variant="orange" className="mb-4">
@@ -66,15 +66,26 @@ export default async function ContactUsPage() {
                     </span>
                   </p>
                 </div>
-                <a
-                  href={business.map_directions_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0077C8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#005A99]"
-                >
-                  <MapPin className="h-4 w-4" />
-                  Open in Google Maps
-                </a>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <a
+                    href={business.map_directions_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0077C8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#005A99]"
+                  >
+                    <MapPin className="h-4 w-4" />
+                    Google Maps
+                  </a>
+                  <a
+                    href={`https://wa.me/${business.phone_href.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#169A00] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#117A00]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp Desk
+                  </a>
+                </div>
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-slate-200 h-[280px]">

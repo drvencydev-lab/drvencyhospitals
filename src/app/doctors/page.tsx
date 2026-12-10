@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Calendar, CheckCircle2, PhoneCall, Stethoscope } from "lucide-react";
+import {
+  Calendar,
+  CheckCircle2,
+  Clock,
+  PhoneCall,
+  Stethoscope,
+} from "lucide-react";
 import { getDoctors, getSiteConfig } from "@/lib/cms/data";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/Badge";
@@ -35,7 +42,7 @@ export default async function DoctorsPage() {
         <JsonLd key={doc.id} data={buildDoctorPersonSchema(doc, business)} />
       ))}
 
-      <div className="bg-gradient-to-b from-slate-50 to-white py-12 sm:py-16">
+      <div className="bg-gradient-to-b from-slate-50 to-white pt-12 pb-32 sm:pt-16 md:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Our Veterinary Team" }]} />
           <div className="max-w-3xl space-y-4 mb-12">
@@ -58,11 +65,13 @@ export default async function DoctorsPage() {
               >
                 <div className="grid gap-8 md:grid-cols-12 items-center">
                   <div className="md:col-span-4">
-                    <div className="overflow-hidden rounded-2xl bg-slate-100 aspect-[4/4.3]">
-                      <img
+                    <div className="relative overflow-hidden rounded-2xl bg-slate-100 aspect-[4/4.3]">
+                      <Image
                         src={doc.photo_url}
                         alt={`${doc.name} - ${doc.qualifications}`}
-                        className="h-full w-full object-cover object-top"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top"
                       />
                     </div>
                   </div>
@@ -72,6 +81,10 @@ export default async function DoctorsPage() {
                       {doc.is_available_emergency && (
                         <Badge variant="orange">24/7 Emergency On-Call</Badge>
                       )}
+                      <Badge variant="emerald">
+                        <Clock className="h-3 w-3" />
+                        Same-Day Consults
+                      </Badge>
                     </div>
                     <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
                       {doc.name}

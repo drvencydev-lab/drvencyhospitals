@@ -83,6 +83,12 @@ export async function POST(request: NextRequest) {
       userId = user?.id ?? null;
     }
 
+    const isUuid =
+      typeof parsed.data.doctor_id === "string" &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        parsed.data.doctor_id
+      );
+
     const payload = {
       appointment_code: code,
       pet_parent_id: userId,
@@ -97,7 +103,7 @@ export async function POST(request: NextRequest) {
       pet_gender: parsed.data.pet_gender || "unknown",
       reason: parsed.data.reason,
       service_slug: parsed.data.service_slug || "",
-      doctor_id: parsed.data.doctor_id || null,
+      doctor_id: isUuid ? parsed.data.doctor_id : null,
       preferred_date: parsed.data.preferred_date,
       preferred_time: parsed.data.preferred_time,
       previous_medical_history: parsed.data.previous_medical_history || "",

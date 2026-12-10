@@ -46,7 +46,7 @@ export function ServicePageView({
         <JsonLd data={buildFaqSchema(service.faqs)} />
       )}
 
-      <div className="bg-gradient-to-b from-slate-50 to-white py-10 sm:py-16">
+      <div className="bg-gradient-to-b from-slate-50 to-white pt-10 pb-32 sm:pt-16 md:pb-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Breadcrumbs items={breadcrumbs} />
 
@@ -117,8 +117,36 @@ export function ServicePageView({
             </div>
           </div>
 
+          {/* Visit Prep & What to Expect Strip */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm">
+              <p className="font-bold text-slate-900">Before You Arrive</p>
+              <p className="mt-0.5 text-slate-600">
+                {service.category === "surgery"
+                  ? "Confirm fasting instructions with our surgical desk; bring prior lab reports."
+                  : service.category === "diagnostics"
+                  ? "Bring previous prescriptions or scans for side-by-side comparison."
+                  : service.category === "emergency"
+                  ? "No prior appointment needed—call ahead so our ICU bay is ready."
+                  : "Bring your pet's vaccination booklet and any current medications."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm">
+              <p className="font-bold text-slate-900">Clinical Standard</p>
+              <p className="mt-0.5 text-slate-600">
+                MVSc-supervised protocols with pet-safe restraint and stress-free handling.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm">
+              <p className="font-bold text-slate-900">Reports &amp; Follow-Up</p>
+              <p className="mt-0.5 text-slate-600">
+                Digital prescriptions, lab summaries, and vaccine reminders in your Pet Portal.
+              </p>
+            </div>
+          </div>
+
           {/* Detailed Clinical Description & Procedures */}
-          <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7 space-y-6">
               <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
                 <h2 className="text-xl font-bold text-slate-900 mb-3">
@@ -127,11 +155,18 @@ export function ServicePageView({
                 <p className="text-sm sm:text-base leading-relaxed text-slate-700">
                   {service.full_content}
                 </p>
-                <p className="mt-4 text-xs text-slate-500 border-t border-slate-100 pt-4">
-                  Medically reviewed by Dr. Venkatesh (Dr. Venky), BVSc &amp; AH,
-                  MVSc (Veterinary Surgery &amp; Radiology) · Serving Sun City,
-                  Hydershakote, Bandlaguda Jagir &amp; Hyderabad.
-                </p>
+                <div className="mt-4 border-t border-slate-100 pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>
+                    Medically reviewed by{" "}
+                    <Link
+                      href="/doctors"
+                      className="font-semibold text-[#0077C8] hover:underline"
+                    >
+                      Dr. Venkatesh (Dr. Venky), BVSc &amp; AH, MVSc
+                    </Link>{" "}
+                    · Sun City, Hydershakote, Bandlaguda Jagir &amp; Hyderabad.
+                  </span>
+                </div>
               </section>
 
               {service.faqs && service.faqs.length > 0 && (
@@ -151,6 +186,34 @@ export function ServicePageView({
             </div>
 
             <aside className="lg:col-span-5 space-y-6">
+              <div className="rounded-2xl border border-[#0077C8]/25 bg-white p-6 shadow-sm lg:sticky lg:top-24 z-10">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0077C8]">
+                  24/7 Veterinary Desk
+                </p>
+                <h2 className="mt-1 text-lg font-bold text-slate-900">
+                  Schedule {service.title}
+                </h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Instant slot confirmation with WhatsApp &amp; email updates.
+                </p>
+                <div className="mt-4 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+                  <Link
+                    href={`/book-appointment?service=${service.slug}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#169A00] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#117A00] transition-colors"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    Book {service.title}
+                  </Link>
+                  <a
+                    href={`tel:${business.phone_href}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-bold text-[#C2410C] hover:bg-orange-100 transition-colors"
+                  >
+                    <PhoneCall className="h-4 w-4" />
+                    Emergency Call: {business.phone_display}
+                  </a>
+                </div>
+              </div>
+
               <div className="rounded-2xl border border-slate-200 bg-white p-6">
                 <h2 className="text-lg font-bold text-slate-900 mb-4">
                   Key Procedures &amp; Capabilities

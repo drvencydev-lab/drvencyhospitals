@@ -48,6 +48,7 @@ export default async function AdminDashboardPage() {
     intgRes,
     logsRes,
     testiRes,
+    vacRes,
   ] = await Promise.all([
     admin
       .from("appointments")
@@ -71,6 +72,12 @@ export default async function AdminDashboardPage() {
       .from("testimonials")
       .select("*")
       .order("display_order", { ascending: true }),
+    admin
+      .from("vaccinations")
+      .select("id, pet_id, vaccine_name, administered_date, next_due_date, reminder_sent, pets(name, profiles(full_name, phone, email))")
+      .not("next_due_date", "is", null)
+      .order("next_due_date", { ascending: true })
+      .limit(30),
   ]);
 
   const initialData: AdminInitialData = {
@@ -92,6 +99,26 @@ export default async function AdminDashboardPage() {
     integrations: intgRes.data ?? [],
     auditLogs: logsRes.data ?? [],
     testimonials: testiRes.data ?? [],
+    dueVaccinations: (vacRes.data ?? []).map((v) => {
+      const pet = Array.isArray(v.pets) ? v.pets[0] : v.pets;
+      const owner = pet?.profiles
+        ? Array.isArray(pet.profiles)
+          ? pet.profiles[0]
+          : pet.profiles
+        : null;
+      return {
+        id: v.id,
+        pet_id: v.pet_id,
+        pet_name: pet?.name || "Pet",
+        vaccine_name: v.vaccine_name,
+        administered_date: v.administered_date,
+        next_due_date: v.next_due_date || "",
+        reminder_sent: Boolean(v.reminder_sent),
+        parent_name: owner?.full_name || "Pet Parent",
+        parent_phone: owner?.phone || "",
+        parent_email: owner?.email || "",
+      };
+    }),
   };
 
   return <AdminDashboardClient data={initialData} />;
