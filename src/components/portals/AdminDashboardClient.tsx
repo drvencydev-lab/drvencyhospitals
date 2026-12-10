@@ -223,7 +223,7 @@ export function AdminDashboardClient({ data }: { data: AdminInitialData }) {
           >
             Open VHMS Workspace
           </a>
-          <Button variant="outline" size="sm" onClick={handleSignOut}>
+          <Button variant="outline" size="sm" className="whitespace-nowrap shrink-0" onClick={handleSignOut}>
             <LogOut className="h-4 w-4" />
             Sign Out
           </Button>

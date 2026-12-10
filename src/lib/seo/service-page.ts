@@ -5,8 +5,10 @@ import { getServiceBySlug, getServices, getSiteConfig } from "@/lib/cms/data";
 export async function generateServiceMetadata(slug: string): Promise<Metadata> {
   const service = await getServiceBySlug(slug);
   if (!service) return {};
+  const rawTitle = service.seo_title || service.title;
+  const cleanTitle = rawTitle.replace(/\s*\|\s*Dr\. Venky's Animal Hospital$/i, "");
   return {
-    title: service.seo_title || service.title,
+    title: cleanTitle,
     description: service.seo_description || service.short_description,
     alternates: {
       canonical: `https://drvenkysanimalhospital.com/${service.slug}`,

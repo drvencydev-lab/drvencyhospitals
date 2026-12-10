@@ -143,7 +143,7 @@ export function DoctorDashboardClient({
             {doctorName}
           </h1>
         </div>
-        <Button variant="outline" size="sm" onClick={handleSignOut}>
+        <Button variant="outline" size="sm" className="whitespace-nowrap shrink-0" onClick={handleSignOut}>
           <LogOut className="h-4 w-4" />
           Sign Out
         </Button>

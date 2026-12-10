@@ -185,35 +185,7 @@ export function ServicePageView({
               )}
             </div>
 
-            <aside className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl border border-[#0077C8]/25 bg-white p-6 shadow-sm lg:sticky lg:top-24 z-10">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0077C8]">
-                  24/7 Veterinary Desk
-                </p>
-                <h2 className="mt-1 text-lg font-bold text-slate-900">
-                  Schedule {service.title}
-                </h2>
-                <p className="mt-1 text-xs text-slate-600">
-                  Instant slot confirmation with WhatsApp &amp; email updates.
-                </p>
-                <div className="mt-4 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
-                  <Link
-                    href={`/book-appointment?service=${service.slug}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#169A00] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#117A00] transition-colors"
-                  >
-                    <Calendar className="h-4 w-4" />
-                    Book {service.title}
-                  </Link>
-                  <a
-                    href={`tel:${business.phone_href}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-bold text-[#C2410C] hover:bg-orange-100 transition-colors"
-                  >
-                    <PhoneCall className="h-4 w-4" />
-                    Emergency Call: {business.phone_display}
-                  </a>
-                </div>
-              </div>
-
+            <aside className="lg:col-span-5 space-y-5">
               <div className="rounded-2xl border border-slate-200 bg-white p-6">
                 <h2 className="text-lg font-bold text-slate-900 mb-4">
                   Key Procedures &amp; Capabilities
@@ -246,6 +218,34 @@ export function ServicePageView({
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#0077C8]/25 bg-white p-6 shadow-sm lg:sticky lg:top-24">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0077C8]">
+                  24/7 Veterinary Desk
+                </p>
+                <h2 className="mt-1 text-lg font-bold text-slate-900">
+                  Schedule {service.title}
+                </h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Instant slot confirmation with WhatsApp &amp; email updates.
+                </p>
+                <div className="mt-4 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+                  <Link
+                    href={`/book-appointment?service=${service.slug}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#169A00] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#117A00] transition-colors"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    Book {service.title}
+                  </Link>
+                  <a
+                    href={`tel:${business.phone_href}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-bold text-[#C2410C] hover:bg-orange-100 transition-colors"
+                  >
+                    <PhoneCall className="h-4 w-4" />
+                    Emergency Call: {business.phone_display}
+                  </a>
                 </div>
               </div>
             </aside>

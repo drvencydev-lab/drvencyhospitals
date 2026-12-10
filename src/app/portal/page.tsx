@@ -22,7 +22,11 @@ export default async function PetParentPortalPage() {
 
   const [{ data: profile }, { data: pets }, { data: appointments }, { data: invoices }] =
     await Promise.all([
-      supabase.from("profiles").select("full_name").eq("id", user.id).single(),
+      supabase
+        .from("profiles")
+        .select("full_name, avatar_url")
+        .eq("id", user.id)
+        .single(),
       supabase.from("pets").select("*").eq("owner_id", user.id),
       supabase
         .from("appointments")
@@ -65,6 +69,11 @@ export default async function PetParentPortalPage() {
   const portalData: PortalData = {
     userEmail: user.email || "",
     fullName: profile?.full_name || "",
+    avatarUrl: profile?.avatar_url || "",
+    familyPhotoUrl:
+      typeof user.user_metadata?.family_photo_url === "string"
+        ? user.user_metadata.family_photo_url
+        : "",
     pets: pets ?? [],
     appointments: appointments ?? [],
     vaccinations: vacRes.data ?? [],

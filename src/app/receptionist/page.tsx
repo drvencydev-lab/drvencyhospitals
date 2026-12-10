@@ -24,7 +24,7 @@ export default async function ReceptionistDashboardPage() {
   if (!isStaffRole(profile?.role)) redirect("/portal");
 
   const admin = createAdminSupabaseClient();
-  const [apptsRes, enqRes, petsRes, vacRes] = admin
+  const [apptsRes, enqRes, petsRes, vacRes, invRes] = admin
     ? await Promise.all([
         admin
           .from("appointments")
@@ -47,8 +47,13 @@ export default async function ReceptionistDashboardPage() {
           .not("next_due_date", "is", null)
           .order("next_due_date", { ascending: true })
           .limit(40),
+        admin
+          .from("invoices")
+          .select("id, invoice_number, pet_id, total_amount, payment_status, payment_method, payment_reference, issued_at, pets(name)")
+          .order("issued_at", { ascending: false })
+          .limit(20),
       ])
-    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }];
+    : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }, { data: [] }];
 
   return (
     <ReceptionistDashboardClient
@@ -85,6 +90,19 @@ export default async function ReceptionistDashboardPage() {
           parent_name: owner?.full_name || "Pet Parent",
           parent_phone: owner?.phone || "",
           parent_email: owner?.email || "",
+        };
+      })}
+      invoices={(invRes.data ?? []).map((inv) => {
+        const pet = Array.isArray(inv.pets) ? inv.pets[0] : inv.pets;
+        return {
+          id: inv.id,
+          invoice_number: inv.invoice_number,
+          pet_name: pet?.name || "Walk-In",
+          total_amount: Number(inv.total_amount),
+          payment_status: inv.payment_status,
+          payment_method: inv.payment_method || "cash",
+          payment_reference: inv.payment_reference || "",
+          issued_at: inv.issued_at,
         };
       })}
     />

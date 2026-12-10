@@ -8,6 +8,7 @@ import {
   BellRing,
   BookOpen,
   Calendar,
+  Camera,
   CheckCircle2,
   Clock,
   Download,
@@ -27,6 +28,8 @@ import { Button } from "@/components/ui/Button";
 export interface PortalData {
   userEmail: string;
   fullName: string;
+  avatarUrl?: string;
+  familyPhotoUrl?: string;
   pets: Array<{
     id: string;
     name: string;
@@ -35,6 +38,7 @@ export interface PortalData {
     age_display: string;
     gender: string;
     weight_kg?: number | null;
+    photo_url?: string;
   }>;
   appointments: Array<{
     id: string;
@@ -97,6 +101,41 @@ export function PetParentPortalClient({ data }: { data: PortalData }) {
     data.pets[0]?.id || ""
   );
   const [pushStatus, setPushStatus] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState(data.avatarUrl || "");
+  const [familyPhotoUrl, setFamilyPhotoUrl] = useState(data.familyPhotoUrl || "");
+  const [petPhotos, setPetPhotos] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      data.pets.filter((p) => p.photo_url).map((p) => [p.id, p.photo_url!])
+    )
+  );
+  const [uploadingTarget, setUploadingTarget] = useState<string>("");
+
+  const handlePhotoUpload = async (
+    file: File | undefined,
+    target: "pet" | "parent" | "family",
+    petId?: string
+  ) => {
+    if (!file) return;
+    setUploadingTarget(petId ? `${target}-${petId}` : target);
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("target", target);
+    if (petId) fd.append("pet_id", petId);
+    const res = await fetch("/api/portal/photos", { method: "POST", body: fd });
+    const json = await res.json();
+    setUploadingTarget("");
+    if (res.ok && json.url) {
+      if (target === "parent") setAvatarUrl(json.url);
+      if (target === "family") setFamilyPhotoUrl(json.url);
+      if (target === "pet" && petId) {
+        setPetPhotos((prev) => ({ ...prev, [petId]: json.url }));
+      }
+      setPushStatus("Photo updated successfully!");
+      router.refresh();
+    } else {
+      setPushStatus(json.error || "Unable to upload photo.");
+    }
+  };
   const [addingPet, setAddingPet] = useState(false);
   const [petForm, setPetForm] = useState({
     name: "",
@@ -237,33 +276,101 @@ export function PetParentPortalClient({ data }: { data: PortalData }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 pb-32 md:pb-10 sm:px-6 space-y-8">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div>
-          <Badge variant="emerald" className="mb-2">
-            Pet Parent Health Portal
-          </Badge>
-          <h1 className="text-2xl font-extrabold text-slate-900">
-            Welcome, {data.fullName || data.userEmail}
-          </h1>
-          <p className="text-xs text-slate-500 mt-0.5">{data.userEmail}</p>
+      {/* Header + Family Memory Smart Grid */}
+      <div className="grid gap-4 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="flex items-center gap-4 min-w-0">
+            <label className="relative h-14 w-14 shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 flex items-center justify-center group">
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={data.fullName || "Pet Parent"}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <Camera className="h-5 w-5 text-slate-400 group-hover:text-[#0077C8]" />
+              )}
+              <span className="sr-only">Upload Parent Photo</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={(e) => handlePhotoUpload(e.target.files?.[0], "parent")}
+              />
+            </label>
+            <div className="min-w-0">
+              <Badge variant="emerald" className="mb-1">
+                Pet Parent Health Portal
+              </Badge>
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 truncate">
+                Welcome, {data.fullName || data.userEmail}
+              </h1>
+              <div className="flex flex-wrap items-center gap-2.5 mt-0.5 text-xs text-slate-500">
+                <span className="truncate">{data.userEmail}</span>
+                <label className="cursor-pointer font-semibold text-[#0077C8] hover:underline whitespace-nowrap">
+                  {uploadingTarget === "parent" ? "Uploading..." : "Parent Photo"}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    onChange={(e) => handlePhotoUpload(e.target.files?.[0], "parent")}
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button variant="outline" size="sm" onClick={handleEnablePwaAlerts}>
+              <BellRing className="h-4 w-4 text-[#F97316]" />
+              PWA Alerts
+            </Button>
+            <Link
+              href="/book-appointment"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#169A00] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#117A00] whitespace-nowrap"
+            >
+              <Calendar className="h-4 w-4" />
+              Book Visit
+            </Link>
+            <Button variant="outline" size="sm" className="whitespace-nowrap" onClick={handleSignOut}>
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <Button variant="outline" size="sm" onClick={handleEnablePwaAlerts}>
-            <BellRing className="h-4 w-4 text-[#F97316]" />
-            Enable PWA Alerts
-          </Button>
-          <Link
-            href="/book-appointment"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#169A00] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#117A00]"
-          >
-            <Calendar className="h-4 w-4" />
-            Book Visit
-          </Link>
-          <Button variant="outline" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4" />
-            Sign Out
-          </Button>
+
+        {/* Family Memory Photo Tile */}
+        <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center">
+              {familyPhotoUrl ? (
+                <img
+                  src={familyPhotoUrl}
+                  alt="Pet Family Photo"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <Camera className="h-5 w-5 text-slate-400" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-slate-900 truncate">
+                Family &amp; Pet Photo
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Personalize your Pet Book
+              </p>
+            </div>
+          </div>
+          <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 whitespace-nowrap">
+            <Camera className="h-3.5 w-3.5 text-[#0077C8]" />
+            {uploadingTarget === "family" ? "..." : familyPhotoUrl ? "Change" : "Upload"}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="hidden"
+              onChange={(e) => handlePhotoUpload(e.target.files?.[0], "family")}
+            />
+          </label>
         </div>
       </div>
 
@@ -429,11 +536,49 @@ export function PetParentPortalClient({ data }: { data: PortalData }) {
                     className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-lg font-bold text-slate-900">
-                          {p.name}
-                        </h3>
-                        <Badge variant="blue">{p.species.toUpperCase()}</Badge>
+                      <div className="flex items-center gap-3">
+                        <label className="relative h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center group">
+                          {petPhotos[p.id] ? (
+                            <img
+                              src={petPhotos[p.id]}
+                              alt={p.name}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <PawPrint className="h-5 w-5 text-slate-400 group-hover:text-[#0077C8]" />
+                          )}
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) =>
+                              handlePhotoUpload(e.target.files?.[0], "pet", p.id)
+                            }
+                          />
+                        </label>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-lg font-bold text-slate-900 truncate">
+                              {p.name}
+                            </h3>
+                            <Badge variant="blue">{p.species.toUpperCase()}</Badge>
+                          </div>
+                          <label className="cursor-pointer text-[11px] font-semibold text-[#0077C8] hover:underline">
+                            {uploadingTarget === `pet-${p.id}`
+                              ? "Uploading..."
+                              : petPhotos[p.id]
+                              ? "Change Pet Photo"
+                              : "Add Pet Photo"}
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              className="hidden"
+                              onChange={(e) =>
+                                handlePhotoUpload(e.target.files?.[0], "pet", p.id)
+                              }
+                            />
+                          </label>
+                        </div>
                       </div>
                       <p className="text-sm text-slate-600">
                         {p.breed || "Mixed / Indie"} · {p.age_display || "Age N/A"}
@@ -516,27 +661,36 @@ export function PetParentPortalClient({ data }: { data: PortalData }) {
                   {/* Pet Health Passport Banner */}
                   <div className="rounded-3xl bg-gradient-to-r from-[#0077C8] to-[#169A00] p-6 text-white shadow-md">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-white/80">
-                          Digital Pet Health Diary
-                        </p>
-                        <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl flex flex-wrap items-center gap-2.5">
-                          <span>{activePet.name}</span>
-                          {isPetFullyVaccinated(activePet.id) && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                              Certified 100% Vaccinated Pet
-                            </span>
-                          )}
-                        </h2>
-                        <p className="mt-1 text-sm text-white/90">
-                          {activePet.species.toUpperCase()} ·{" "}
-                          {activePet.breed || "Mixed / Indie"} ·{" "}
-                          {activePet.age_display || "Age N/A"}
-                          {activePet.weight_kg
-                            ? ` · ${activePet.weight_kg} kg`
-                            : ""}
-                        </p>
+                      <div className="flex items-center gap-4">
+                        {petPhotos[activePet.id] && (
+                          <img
+                            src={petPhotos[activePet.id]}
+                            alt={activePet.name}
+                            className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-2 ring-white/80"
+                          />
+                        )}
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-white/80">
+                            Digital Pet Health Diary
+                          </p>
+                          <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl flex flex-wrap items-center gap-2.5">
+                            <span>{activePet.name}</span>
+                            {isPetFullyVaccinated(activePet.id) && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                Certified 100% Vaccinated Pet
+                              </span>
+                            )}
+                          </h2>
+                          <p className="mt-1 text-sm text-white/90">
+                            {activePet.species.toUpperCase()} ·{" "}
+                            {activePet.breed || "Mixed / Indie"} ·{" "}
+                            {activePet.age_display || "Age N/A"}
+                            {activePet.weight_kg
+                              ? ` · ${activePet.weight_kg} kg`
+                              : ""}
+                          </p>
+                        </div>
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-center">
                         <div className="rounded-2xl bg-white/15 px-4 py-2.5 backdrop-blur-sm">

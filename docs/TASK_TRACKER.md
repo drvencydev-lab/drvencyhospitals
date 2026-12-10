@@ -61,3 +61,8 @@
 - [x] Add **OP Visit & Vaccination Log** and **Vaccination Due & Reminder Queue** in `/receptionist`
 - [x] Sync OP visits in `/doctor` and add **Vaccination Due & 5-Day Countdown Reminders** in `/admin`
 - [x] Verify `npm run typecheck` and `npm run build` (41/41 routes passing)
+
+## Phase 10: Portal Photo Memories & Receptionist POS Billing
+- [x] Add `POST /api/portal/photos` and Pet/Parent/Family photo upload UI in `/portal`
+- [x] Add `POST/PATCH /api/invoices` and in-store **POS Billing & Invoice Counter** in `/receptionist` (Cash & Store Online UPI/Card, no Razorpay)
+- [x] Verify `npm run typecheck` and `npm run build` (43/43 routes passing)
